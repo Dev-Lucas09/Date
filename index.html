@@ -1,0 +1,391 @@
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisa de Satisfação - Encontro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 700px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        .question {
+            margin-bottom: 35px;
+        }
+
+        .question label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        .rating {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+            gap: 8px;
+            max-width: 100%;
+        }
+
+        .rating input[type="radio"] {
+            display: none;
+        }
+
+        .rating label {
+            height: 50px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            color: #666;
+            font-size: 16px;
+            background: white;
+        }
+
+        .rating input[type="radio"]:checked + label {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        .rating label:hover {
+            border-color: #667eea;
+            background: #f0f0ff;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 100px;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border: 2px solid #f0f0f0;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .checkbox-item:hover {
+            background: #f8f8ff;
+            border-color: #667eea;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .checkbox-item label {
+            cursor: pointer;
+            font-weight: normal !important;
+            margin: 0 !important;
+            font-size: 14px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px 15px;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .question label {
+                font-size: 14px;
+            }
+
+            .rating {
+                grid-template-columns: repeat(6, 1fr);
+                gap: 6px;
+            }
+
+            .rating label {
+                height: 45px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Pesquisa de Satisfação</h1>
+            <p>Encontro Romântico - Avaliação de Desempenho</p>
+        </div>
+
+        <form id="satisfactionForm">
+            <div class="question">
+                <label>1. Como você avalia o encontro de ontem? (0-10)</label>
+                <div class="rating">
+                    <input type="radio" name="nota" value="0" id="n0"><label for="n0">0</label>
+                    <input type="radio" name="nota" value="1" id="n1"><label for="n1">1</label>
+                    <input type="radio" name="nota" value="2" id="n2"><label for="n2">2</label>
+                    <input type="radio" name="nota" value="3" id="n3"><label for="n3">3</label>
+                    <input type="radio" name="nota" value="4" id="n4"><label for="n4">4</label>
+                    <input type="radio" name="nota" value="5" id="n5"><label for="n5">5</label>
+                    <input type="radio" name="nota" value="6" id="n6"><label for="n6">6</label>
+                    <input type="radio" name="nota" value="7" id="n7"><label for="n7">7</label>
+                    <input type="radio" name="nota" value="8" id="n8"><label for="n8">8</label>
+                    <input type="radio" name="nota" value="9" id="n9"><label for="n9">9</label>
+                    <input type="radio" name="nota" value="10" id="n10"><label for="n10">10</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <label>2. Qualidade da conversa:</label>
+                <div class="rating">
+                    <input type="radio" name="conversa" value="0" id="c0"><label for="c0">0</label>
+                    <input type="radio" name="conversa" value="1" id="c1"><label for="c1">1</label>
+                    <input type="radio" name="conversa" value="2" id="c2"><label for="c2">2</label>
+                    <input type="radio" name="conversa" value="3" id="c3"><label for="c3">3</label>
+                    <input type="radio" name="conversa" value="4" id="c4"><label for="c4">4</label>
+                    <input type="radio" name="conversa" value="5" id="c5"><label for="c5">5</label>
+                    <input type="radio" name="conversa" value="6" id="c6"><label for="c6">6</label>
+                    <input type="radio" name="conversa" value="7" id="c7"><label for="c7">7</label>
+                    <input type="radio" name="conversa" value="8" id="c8"><label for="c8">8</label>
+                    <input type="radio" name="conversa" value="9" id="c9"><label for="c9">9</label>
+                    <input type="radio" name="conversa" value="10" id="c10"><label for="c10">10</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <label>3. Nível de romantismo:</label>
+                <div class="rating">
+                    <input type="radio" name="romantismo" value="0" id="r0"><label for="r0">0</label>
+                    <input type="radio" name="romantismo" value="1" id="r1"><label for="r1">1</label>
+                    <input type="radio" name="romantismo" value="2" id="r2"><label for="r2">2</label>
+                    <input type="radio" name="romantismo" value="3" id="r3"><label for="r3">3</label>
+                    <input type="radio" name="romantismo" value="4" id="r4"><label for="r4">4</label>
+                    <input type="radio" name="romantismo" value="5" id="r5"><label for="r5">5</label>
+                    <input type="radio" name="romantismo" value="6" id="r6"><label for="r6">6</label>
+                    <input type="radio" name="romantismo" value="7" id="r7"><label for="r7">7</label>
+                    <input type="radio" name="romantismo" value="8" id="r8"><label for="r8">8</label>
+                    <input type="radio" name="romantismo" value="9" id="r9"><label for="r9">9</label>
+                    <input type="radio" name="romantismo" value="10" id="r10"><label for="r10">10</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <label>4. Escolha do local:</label>
+                <div class="rating">
+                    <input type="radio" name="local" value="0" id="l0"><label for="l0">0</label>
+                    <input type="radio" name="local" value="1" id="l1"><label for="l1">1</label>
+                    <input type="radio" name="local" value="2" id="l2"><label for="l2">2</label>
+                    <input type="radio" name="local" value="3" id="l3"><label for="l3">3</label>
+                    <input type="radio" name="local" value="4" id="l4"><label for="l4">4</label>
+                    <input type="radio" name="local" value="5" id="l5"><label for="l5">5</label>
+                    <input type="radio" name="local" value="6" id="l6"><label for="l6">6</label>
+                    <input type="radio" name="local" value="7" id="l7"><label for="l7">7</label>
+                    <input type="radio" name="local" value="8" id="l8"><label for="l8">8</label>
+                    <input type="radio" name="local" value="9" id="l9"><label for="l9">9</label>
+                    <input type="radio" name="local" value="10" id="l10"><label for="l10">10</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <label>5. Atenção e dedicação:</label>
+                <div class="rating">
+                    <input type="radio" name="atencao" value="0" id="a0"><label for="a0">0</label>
+                    <input type="radio" name="atencao" value="1" id="a1"><label for="a1">1</label>
+                    <input type="radio" name="atencao" value="2" id="a2"><label for="a2">2</label>
+                    <input type="radio" name="atencao" value="3" id="a3"><label for="a3">3</label>
+                    <input type="radio" name="atencao" value="4" id="a4"><label for="a4">4</label>
+                    <input type="radio" name="atencao" value="5" id="a5"><label for="a5">5</label>
+                    <input type="radio" name="atencao" value="6" id="a6"><label for="a6">6</label>
+                    <input type="radio" name="atencao" value="7" id="a7"><label for="a7">7</label>
+                    <input type="radio" name="atencao" value="8" id="a8"><label for="a8">8</label>
+                    <input type="radio" name="atencao" value="9" id="a9"><label for="a9">9</label>
+                    <input type="radio" name="atencao" value="10" id="a10"><label for="a10">10</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <label>6. Pontos positivos do encontro:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p1" name="positivos" value="Pontualidade impecável">
+                        <label for="p1">Pontualidade impecável</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p2" name="positivos" value="Estava bem vestido">
+                        <label for="p2">Estava bem vestido</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p3" name="positivos" value="Prestou atenção em mim">
+                        <label for="p3">Prestou atenção em mim</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p4" name="positivos" value="Foi cavalheiro">
+                        <label for="p4">Foi cavalheiro</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p5" name="positivos" value="Me fez rir">
+                        <label for="p5">Me fez rir</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="p6" name="positivos" value="Carinhoso">
+                        <label for="p6">Carinhoso</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question">
+                <label>7. Pontos a melhorar:</label>
+                <textarea name="melhorar" placeholder="Descreva aqui o que pode ser melhorado no próximo encontro..."></textarea>
+            </div>
+
+            <div class="question">
+                <label>8. Você recomendaria outro encontro com este marido?</label>
+                <div class="rating">
+                    <input type="radio" name="recomenda" value="0" id="rec0"><label for="rec0">0</label>
+                    <input type="radio" name="recomenda" value="1" id="rec1"><label for="rec1">1</label>
+                    <input type="radio" name="recomenda" value="2" id="rec2"><label for="rec2">2</label>
+                    <input type="radio" name="recomenda" value="3" id="rec3"><label for="rec3">3</label>
+                    <input type="radio" name="recomenda" value="4" id="rec4"><label for="rec4">4</label>
+                    <input type="radio" name="recomenda" value="5" id="rec5"><label for="rec5">5</label>
+                    <input type="radio" name="recomenda" value="6" id="rec6"><label for="rec6">6</label>
+                    <input type="radio" name="recomenda" value="7" id="rec7"><label for="rec7">7</label>
+                    <input type="radio" name="recomenda" value="8" id="rec8"><label for="rec8">8</label>
+                    <input type="radio" name="recomenda" value="9" id="rec9"><label for="rec9">9</label>
+                    <input type="radio" name="recomenda" value="10" id="rec10"><label for="rec10">10</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <label>9. Comentários adicionais:</label>
+                <textarea name="comentarios" placeholder="Deixe aqui suas observações finais..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">📨 Enviar Avaliação</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('satisfactionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nota = document.querySelector('input[name="nota"]:checked')?.value || 'Não informado';
+            const conversa = document.querySelector('input[name="conversa"]:checked')?.value || 'Não informado';
+            const romantismo = document.querySelector('input[name="romantismo"]:checked')?.value || 'Não informado';
+            const local = document.querySelector('input[name="local"]:checked')?.value || 'Não informado';
+            const atencao = document.querySelector('input[name="atencao"]:checked')?.value || 'Não informado';
+            const recomenda = document.querySelector('input[name="recomenda"]:checked')?.value || 'Não informado';
+            const melhorar = document.querySelector('textarea[name="melhorar"]').value || 'Nenhum';
+            const comentarios = document.querySelector('textarea[name="comentarios"]').value || 'Nenhum';
+            
+            const positivos = Array.from(document.querySelectorAll('input[name="positivos"]:checked'))
+                .map(cb => cb.value);
+            const positivosTexto = positivos.length > 0 ? positivos.join(', ') : 'Nenhum';
+
+            // Monta a mensagem para o WhatsApp
+            let mensagem = `📋 *PESQUISA DE SATISFAÇÃO - ENCONTRO ROMÂNTICO*\n\n`;
+            mensagem += `*1. Nota geral do encontro:* ${nota}/10\n`;
+            mensagem += `*2. Qualidade da conversa:* ${conversa}/10\n`;
+            mensagem += `*3. Nível de romantismo:* ${romantismo}/10\n`;
+            mensagem += `*4. Escolha do local:* ${local}/10\n`;
+            mensagem += `*5. Atenção e dedicação:* ${atencao}/10\n`;
+            mensagem += `*6. Pontos positivos:* ${positivosTexto}\n`;
+            mensagem += `*7. Pontos a melhorar:* ${melhorar}\n`;
+            mensagem += `*8. Recomendaria outro encontro:* ${recomenda}/10\n`;
+            mensagem += `*9. Comentários adicionais:* ${comentarios}`;
+
+            // Codifica a mensagem para URL
+            const mensagemCodificada = encodeURIComponent(mensagem);
+            
+            // Redireciona para o WhatsApp
+            const numeroWhatsApp = '5581984575701';
+            const urlWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${mensagemCodificada}`;
+            
+            window.open(urlWhatsApp, '_blank');
+        });
+    </script>
+</body>
+</html>
